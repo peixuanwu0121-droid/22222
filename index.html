@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>藝境 Artisanal Vibe | 讓美學融入生活</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: '#F5F5DC',
+                        darkwood: '#4A3728',
+                        sage: '#8DA399',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F5DC;
+            color: #4A3728;
+            scroll-behavior: smooth;
+        }
+        .cart-transition {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(74, 55, 40, 0.4), rgba(74, 55, 40, 0.4));
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5DC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8DA399;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-serif overflow-x-hidden">
+
+    <nav class="fixed top-0 w-full z-50 bg-beige/90 backdrop-blur-md border-b border-darkwood/10 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-[0.2em] text-darkwood">藝境</div>
+        
+        <div class="hidden md:flex space-x-8 text-sm tracking-widest">
+            <a href="#" class="hover:text-sage transition-colors uppercase">首頁</a>
+            <a href="#products" class="hover:text-sage transition-colors uppercase">精選商品</a>
+            <a href="#" class="hover:text-sage transition-colors uppercase">品牌故事</a>
+        </div>
+
+        <button onclick="toggleCart(true)" class="relative group p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-sage transition-colors"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-sage text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-beige">0</span>
+        </button>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1490312278390-ab6414f81c86?auto=format&fit=crop&q=80&w=2000" alt="Hero Image" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-[0.3em] leading-tight">讓美學融入生活</h1>
+            <p class="text-lg md:text-xl mb-10 font-light tracking-widest opacity-90">Artisanal Vibe — 專注於指尖溫度的文創選物</p>
+            <a href="#products" class="inline-block border border-white px-10 py-3 text-sm tracking-[0.3em] hover:bg-white hover:text-darkwood transition-all duration-300 rounded-sm">立即探索</a>
+        </div>
+    </header>
+
+    <main id="products" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold tracking-[0.2em] mb-4">精選作品</h2>
+            <div class="w-12 h-[1px] bg-darkwood mx-auto opacity-30"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+            <!-- 商品卡片由 JS 動態生成，此處留空或放置模板 -->
+            <div id="product-grid" class="contents">
+                <!-- 商品將在此渲染 -->
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-darkwood/40 z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    
+    <aside id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-[450px] bg-beige z-[70] cart-transition translate-x-full shadow-2xl flex flex-col">
+        <div class="p-8 border-b border-darkwood/10 flex justify-between items-center">
+            <h3 class="text-xl tracking-widest">購物清單</h3>
+            <button onclick="toggleCart(false)" class="text-darkwood hover:text-sage transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-grow overflow-y-auto p-8 space-y-8">
+            <!-- 購物車項目將在此渲染 -->
+            <p class="text-center text-darkwood/40 italic py-10">目前沒有任何商品</p>
+        </div>
+
+        <div class="p-8 border-t border-darkwood/10 space-y-6">
+            <div class="flex justify-between items-center text-lg">
+                <span class="tracking-widest opacity-60">總金額</span>
+                <span id="cart-total" class="font-bold">NT$ 0</span>
+            </div>
+            <button class="w-full bg-darkwood text-beige py-4 tracking-[0.4em] text-sm hover:bg-sage transition-colors duration-300 uppercase rounded-sm">
+                前往結帳
+            </button>
+        </div>
+    </aside>
+
+    <footer class="bg-darkwood text-beige/60 py-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h4 class="text-beige text-xl mb-6 tracking-widest">藝境 Artisanal Vibe</h4>
+                <p class="text-sm leading-relaxed">我們深信，每件手作器物都承載著創作者的靈魂，能為平庸的日常注入不凡的詩意。</p>
+            </div>
+            <div class="flex flex-col space-y-4 text-sm uppercase tracking-widest">
+                <a href="#" class="hover:text-beige transition-colors">最新消息</a>
+                <a href="#" class="hover:text-beige transition-colors">退換貨政策</a>
+                <a href="#" class="hover:text-beige transition-colors">隱私條款</a>
+            </div>
+            <div class="text-sm">
+                <p class="mb-4">聯繫我們</p>
+                <p class="text-beige">service@artisanalvibe.com</p>
+                <div class="flex justify-center md:justify-start space-x-4 mt-6">
+                    <!-- 社群圖示佔位 -->
+                    <div class="w-8 h-8 rounded-full border border-beige/30 flex items-center justify-center hover:border-beige transition-colors cursor-pointer">IG</div>
+                    <div class="w-8 h-8 rounded-full border border-beige/30 flex items-center justify-center hover:border-beige transition-colors cursor-pointer">FB</div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-20 pt-8 border-t border-beige/10 text-[10px] tracking-[0.2em] uppercase">
+            &copy; 2024 Artisanal Vibe. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const PRODUCTS = [
+            { id: 1, name: '手工潤白陶瓷杯', price: 1280, img: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?q=80&w=800' },
+            { id: 2, name: '植揉皮手工筆記本', price: 1850, img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800' },
+            { id: 3, name: '晨露森林香氛蠟燭', price: 980, img: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=800' },
+            { id: 4, name: '山霧藍簡約帆布袋', price: 650, img: 'https://images.unsplash.com/photo-1594391829684-11789df953fe?q=80&w=800' }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = PRODUCTS.map(p => `
+                <div class="group">
+                    <div class="relative overflow-hidden aspect-[4/5] mb-6 rounded-sm">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-darkwood/0 group-hover:bg-darkwood/5 transition-colors duration-500"></div>
+                        <button onclick="addToCart(${p.id})" class="absolute bottom-4 left-4 right-4 bg-beige py-3 text-[10px] tracking-[0.2em] uppercase opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-sage hover:text-white">
+                            加入購物車
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-sm tracking-widest mb-2">${p.name}</h3>
+                        <p class="text-sage text-sm font-bold">NT$ ${p.price.toLocaleString()}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(show) {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            if (show) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateUI();
+            toggleCart(true);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateUI();
+        }
+
+        function updateUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            
+            // 更新數字
+            const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+            countEl.innerText = totalQty;
+            
+            // 更新列表
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="text-center text-darkwood/40 italic py-10">目前沒有任何商品</p>';
+            } else {
+                itemsEl.innerHTML = cart.map(item => `
+                    <div class="flex space-x-4 border-b border-darkwood/5 pb-6">
+                        <img src="${item.img}" class="w-20 h-24 object-cover rounded-sm">
+                        <div class="flex-grow flex flex-col justify-between py-1">
+                            <div>
+                                <h4 class="text-sm tracking-widest mb-1">${item.name}</h4>
+                                <p class="text-xs text-sage">NT$ ${item.price.toLocaleString()} x ${item.quantity}</p>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-[10px] uppercase tracking-[0.2em] text-darkwood/40 hover:text-darkwood text-left underline underline-offset-4">
+                                移除
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // 更新總額
+            const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            totalEl.innerText = `NT$ ${totalAmount.toLocaleString()}`;
+        }
+
+        window.onload = () => {
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
